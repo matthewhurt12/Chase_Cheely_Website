@@ -21,7 +21,7 @@ for(const f of fs.readdirSync(root).filter(x=>x.endsWith('.html'))){
 }
 for(let mode of ['on','decline','fail','off','preview','trap']){
  let origin=mode==='preview'?'https://cheelys-preview.vercel.app':url,w=setup('contact.html',origin),d=w.document;
- const env={VERCEL_ENV:'production',INQUIRY_DELIVERY:mode==='off'?'off':'on',INQUIRY_TO:'owner@example.com',SMTP_PASS:'local-test-only'};
+ const env={VERCEL_ENV:'production',INQUIRY_DELIVERY:mode==='off'?'off':'on',CHEELY_RELAY_TOKEN:'x'.repeat(64)};
  let sends=0,requests=0;
  const api=handler.createHandler({env,send:async()=>{sends++;if(mode==='fail')throw Error('test')},log:()=>{}});
  w.fetch=async(path,o={})=>{assert.equal(path,'/api/inquiry');let res={setHeader(){},end(t){this.payload=JSON.parse(t)}};if(o.method==='POST')requests++;
